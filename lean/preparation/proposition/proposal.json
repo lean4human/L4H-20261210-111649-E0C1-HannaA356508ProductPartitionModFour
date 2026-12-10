@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $A(x)\\in\\mathbb{Q}[[x]]$ with $A(0)\\ne 0$, consider the identity\n$$\n2=\\prod_{j\\ge 1}\\left(1+x^j A(x)\\right)\\left(1+\\frac{x^{j-1}}{A(x)}\\right).\n$$\nInterpret the product coefficientwise. At degree $m\\ge 0$, take the coefficient of the finite product over $1\\le j\\le m+1$. For $j\\ge m+2$, both factors are congruent to $1$ modulo $x^{m+1}$.",
+      "id": "defining-product",
+      "lean_fragment": "def a356508IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A ≠ 0 ∧ ∀ m : ℕ,\n    coeff m (∏ n ∈ Finset.Icc 1 (m + 1), (1 + X ^ n * A) * (1 + X ^ (n - 1) * A⁻¹)) =\n      coeff m (2 : PowerSeries ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the identity has a solution",
+      "id": "existence",
+      "lean_fragment": "(∃ A, a356508IsGF A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every solution $A$ and every integer $n>0$, the coefficient $a(n)=[x^n]A(x)$ is an integer satisfying",
+      "id": "integral-positive-coefficients",
+      "lean_fragment": "∀ A, a356508IsGF A → ∀ n : ℕ, 0 < n → ∃ z : ℤ, coeff n A = z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2\\pmod{4} & \\text{if }n=2k\\text{ for some }k>0\\text{ with }p(k)\\text{ odd}",
+      "id": "odd-partition-residue",
+      "lean_fragment": "((∃ k : ℕ, 0 < k ∧ n = 2 * k ∧ Odd (Fintype.card (Nat.Partition k))) → z ≡ 2 [ZMOD 4])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0\\pmod{4} & \\text{otherwise}.",
+      "id": "complementary-residue",
+      "lean_fragment": "((¬ ∃ k : ℕ, 0 < k ∧ n = 2 * k ∧ Odd (Fintype.card (Nat.Partition k))) → z ≡ 0 [ZMOD 4])",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b31d63acbd57ed50db8d4495c494a56b59bccf51",
+  "reading": {
+    "en": {
+      "contribution": "The target includes existence of a rational formal solution and its positive-degree integral coefficients, and states both complementary residue alternatives for every solution. The nonzero constant coefficient makes the reciprocal well defined.",
+      "credit": "Paul D. Hanna is credited for the conjecture in OEIS A356508, COMMENTS, in the entry dated 11 August 2022. The plus-sign generating-function definition is in NAME and EXAMPLE. TrureTuring subsequently established the full archived formal claim through HannaProductPartitionModFour.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The implicit ordinary generating series in OEIS A356508 has a conjectured residue pattern governed by the parity of ordinary partition numbers. The formal statement makes both the finite coefficient interpretation and the integer congruences precise.",
+      "statement": "For $A(x)\\in\\mathbb{Q}[[x]]$ with $A(0)\\ne 0$, consider the identity\n$$\n2=\\prod_{j\\ge 1}\\left(1+x^j A(x)\\right)\\left(1+\\frac{x^{j-1}}{A(x)}\\right).\n$$\nInterpret the product coefficientwise. At degree $m\\ge 0$, take the coefficient of the finite product over $1\\le j\\le m+1$. For $j\\ge m+2$, both factors are congruent to $1$ modulo $x^{m+1}$.\n\nLet $p(k)$ be the number of ordinary partitions of the positive integer $k$. Show that the identity has a solution and that, for every solution $A$ and every integer $n>0$, the coefficient $a(n)=[x^n]A(x)$ is an integer satisfying\n$$\na(n)\\equiv\n\\begin{cases}\n2\\pmod{4} & \\text{if }n=2k\\text{ for some }k>0\\text{ with }p(k)\\text{ odd},\\\\\n0\\pmod{4} & \\text{otherwise}.\n\\end{cases}\n$$",
+      "title": "Hanna’s OEIS A356508 product-series congruence modulo four"
+    },
+    "zh": {
+      "contribution": "目标同时要求有理形式幂级数解存在，并断言每个解的所有正次数系数均为整数，满足互补的两支模四同余。常数项非零保证形式倒数存在。",
+      "credit": "猜想归于 Paul D. Hanna，见署期 2022 年 8 月 11 日的 OEIS A356508 条目 COMMENTS。加号乘积定义见 NAME 和 EXAMPLE。后来 TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中以 HannaProductPartitionModFour.result 完成档案所列完整形式命题。",
+      "motivation": "OEIS A356508 的隐式普通生成函数具有由普通整数分拆数奇偶性支配的模四余数模式。逐项形式化使无穷乘积的系数解释和整数同余的含义明确。",
+      "statement": "对常数项 $A(0)\\ne 0$ 的有理系数形式幂级数 $A(x)\\in\\mathbb{Q}[[x]]$，考虑恒等式\n$$\n2=\\prod_{j\\ge 1}\\left(1+x^j A(x)\\right)\\left(1+\\frac{x^{j-1}}{A(x)}\\right).\n$$\n乘积按系数解释。在任意次数 $m\\ge 0$，取 $1\\le j\\le m+1$ 的有限乘积的 $x^m$ 系数。对 $j\\ge m+2$，两个因子都模 $x^{m+1}$ 同余于 $1$。\n\n记 $p(k)$ 为正整数 $k$ 的普通分拆数。证明该恒等式有解，且对每个解 $A$ 和每个正整数 $n$，系数 $a(n)=[x^n]A(x)$ 是整数，并满足\n$$\na(n)\\equiv\n\\begin{cases}\n2\\pmod{4} & \\text{若存在 }k>0\\text{ 使 }n=2k\\text{ 且 }p(k)\\text{ 为奇数},\\\\\n0\\pmod{4} & \\text{其余情形}.\n\\end{cases}\n$$",
+      "title": "Hanna 的 OEIS A356508 乘积生成函数模 4 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111649-E0C1-HannaA356508ProductPartitionModFour",
+  "review_scope": {
+    "boundary_cases": "The degree-zero defining equation fixes A(0)=1. The congruence starts at n=1, and k=0 is excluded. The complement includes odd n and even n with even partition count. The product cutoff includes j=m+1.",
+    "correspondence": {
+      "conclusion": "Target lines 13–16 require existence and every positive coefficient to be integral. With the identical integer witness, the special positive even indices with odd half-index partition number yield residue two, and all remaining positive indices yield residue zero.",
+      "correspondence": "Every frozen source clause is an exact README substring, and its Lean fragment is an exact Target substring. Both actual publication languages agree in mathematics and with the supplied same-version KaTeX records. The upstream IsGF and claim bodies match exactly after renaming their declarations.",
+      "definitions": "Target lines 6–9 encode the rational series identity coefficientwise in degrees m≥0, with inclusive finite window [1,m+1]. Lines 14–16 express ordinary coefficient extraction, the integer coefficient witness, and ordinary partition cardinality.",
+      "hypotheses": "The only solution predicate is the product identity with nonzero constant coefficient. The congruences apply to every positive integer degree and do not assume integrality of A in advance.",
+      "reviewer": "site-review-ArehNAuSoa-QudKkh1sM2A2ARxSZ8jTMn-S9ArwOIZw",
+      "scope": "The sole original conjecture is the complete two-case modulo-four rule. The extra existence and integrality clauses formalize the implicit integer generating sequence as registered by the archive. No claim of uniqueness or other modulus is required by the frozen statement.",
+      "source_statement": "OEIS source.html lines 131 and 267 give the same plus-sign identity, line 200 gives the sole conjecture, and line 382 credits Paul D. Hanna and dates the entry. Frozen README lines 5–18 and 26 express that identity, existence, integrality, and the complete congruence."
+    },
+    "dependencies": "The target uses Mathlib alone. The fixed solution imports Target and the upstream HannaProductPartitionModFour module; its result proves the identical claim. The server and topic repository CI are responsible for compilation and verification.",
+    "domains": "A is a rational formal series, m and n and k are natural indices, n and k are positive where the rule requires them, and z is an integer witness compared to rational coefficients by coercion.",
+    "nonvacuity": "Existence is explicit in the target; the fixed upstream theorem constructs the witness through source_exists and then proves all positive coefficient conclusions. The source data are illustrations.",
+    "preparer": "site-publication-b31d63acbd57ed50db8d4495c494a56b59bccf51",
+    "reviewer": "site-review-ArehNAuSoa-QudKkh1sM2A2ARxSZ8jTMn-S9ArwOIZw",
+    "source_sha256": "17a22930d34700a552d293285da7de18abb59204c6f3542ae708c41b4a1eb560",
+    "target_digest": "0fe9772775318fb8d6826a4c4c93b47bd75ae2f89d0c497b91334f0d4416abd1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A356508, COMMENTS, sole conjecture beginning “Conjecture: a(n) == 2 (mod 4) at n = 2*k”. Compare NAME and the plus-sign product in EXAMPLE for the definition of A(x).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the residue rule in OEIS A356508. TrureTuring proves existence and the full positive-degree congruence for every solution in D5.S1.Recurrence.Invariants.HannaProductPartitionModFour.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "b31d63acbd57ed50db8d4495c494a56b59bccf51",
+    "sha256": "17a22930d34700a552d293285da7de18abb59204c6f3542ae708c41b4a1eb560"
+  },
+  "source_digest": "17a22930d34700a552d293285da7de18abb59204c6f3542ae708c41b4a1eb560",
+  "sources": {
+    "README.md": {
+      "sha256": "17a22930d34700a552d293285da7de18abb59204c6f3542ae708c41b4a1eb560"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- The plus-sign product identity in OEIS A356508, read coefficient by coefficient. -/\ndef a356508IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A ≠ 0 ∧ ∀ m : ℕ,\n    coeff m (∏ n ∈ Finset.Icc 1 (m + 1), (1 + X ^ n * A) * (1 + X ^ (n - 1) * A⁻¹)) =\n      coeff m (2 : PowerSeries ℚ)\n\n/-- Hanna’s residue rule for the positive-degree coefficients of the series. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A, a356508IsGF A) ∧\n    ∀ A, a356508IsGF A → ∀ n : ℕ, 0 < n → ∃ z : ℤ, coeff n A = z ∧\n      ((∃ k : ℕ, 0 < k ∧ n = 2 * k ∧ Odd (Fintype.card (Nat.Partition k))) → z ≡ 2 [ZMOD 4]) ∧\n      ((¬ ∃ k : ℕ, 0 < k ∧ n = 2 * k ∧ Odd (Fintype.card (Nat.Partition k))) → z ≡ 0 [ZMOD 4])\n",
+    "state": "preparing",
+    "target_digest": "0fe9772775318fb8d6826a4c4c93b47bd75ae2f89d0c497b91334f0d4416abd1"
+  },
+  "target_id": "proposition"
+}

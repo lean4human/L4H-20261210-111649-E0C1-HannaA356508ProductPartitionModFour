@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=0 the single pair has constant term 1 + 1/A(0), so equality to 2 forces A(0)=1. For j≥m+2 both nonconstant summands vanish modulo x^(m+1).",
+      "clause": "defining-product",
+      "conclusion": "The product of the plus-sign pairs has degree-m coefficient equal to that of the constant series 2 for every m. This expresses the displayed infinite identity.",
+      "definitions": "PowerSeries ℚ realizes Q[[x]], X is the formal indeterminate, A⁻¹ is its reciprocal, and Finset.Icc 1 (m + 1) includes both endpoints.",
+      "dependencies": "The frozen target imports Mathlib and uses its formal series inverse, coefficients and finite products. Its coefficient equation agrees literally with upstream IsGF after renaming.",
+      "hypotheses": "The constant coefficient is nonzero, exactly the condition that permits the reciprocal in the rational formal series ring.",
+      "nonvacuity": "The separate existential conjunct supplies a solution to this predicate. The archived upstream result begins with source_exists, covering that existential statement.",
+      "quantifiers": "For each rational formal power series A, the predicate requires equality of coefficients at every natural degree m, including zero.",
+      "scope_and_credit": "OEIS NAME line 131 and EXAMPLE line 267 agree on the plus signs. FORMULA (2), line 245, has inconsistent minus signs given the example constant term one. The archive and fixed declaration both follow NAME and EXAMPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existential includes the constant term equation and all positive degrees. The given source example has constant term one, as forced by the degree-zero equation.",
+      "clause": "existence",
+      "conclusion": "The target requires an actual rational formal series satisfying the defining identity at all degrees.",
+      "definitions": "A solution refers to the entire coefficientwise plus-sign equation with nonzero constant term, as defined by the preceding predicate.",
+      "dependencies": "The first conjunct of upstream claim is identical modulo the predicate name, so the supplied fixed result is sufficient to supply the witness.",
+      "hypotheses": "There is no given choice of solution or extra initial-value assumption. Invertibility is included in the predicate and applies to the witness.",
+      "nonvacuity": "The frozen upstream result, lines 554–555, explicitly provides source_exists as its first conjunct. Thus proof of the universal rule does not rely on a vacuous implication.",
+      "quantifiers": "The existential is over A : PowerSeries ℚ, as inferred from the argument type of a356508IsGF.",
+      "scope_and_credit": "Hanna supplied the implicit generating function in NAME and EXAMPLE. Explicit existence in the manuscript is the archived formalization of that intended series; the later TrureTuring result establishes it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n=0 coefficient is not subjected to the residue rule. This agrees with COMMENTS, OFFSET 0, and the example a(0)=1. Every positive integer is a positive natural index.",
+      "clause": "integral-positive-coefficients",
+      "conclusion": "Every such positive coefficient is an integer. The same witness z is used in both ensuing residue implications, so integrality and congruence concern the identical coefficient.",
+      "definitions": "The ordinary coefficient a(n)=[x^n]A(x) is PowerSeries.coeff n A, and equality with the integer z is understood through coercion into the rational coefficient ring.",
+      "dependencies": "Mathlib supplies rational series coefficients and the integer-to-rational coercion. Upstream claim line 42 has the same quantified integrality statement.",
+      "hypotheses": "The sole series hypothesis is a356508IsGF A, and the coefficient index is positive. Integrality is a conclusion within the existential, not an added hypothesis on A.",
+      "nonvacuity": "Existence of a series is separately required. Upstream result lines 556–559 constructs the integer witness and establishes coefficient equality for arbitrary A and positive n.",
+      "quantifiers": "For every A satisfying a356508IsGF and every natural n with 0<n, there is an integer z witnessing the value of the coefficient for that A and n.",
+      "scope_and_credit": "COMMENTS gives congruences of integer terms, and the source data and EXAMPLE use ordinary coefficients. The archive Problem line 23 explicitly formalizes integrality of every positive coefficient and universal solution scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The requirement k>0 excludes k=0. The first special index is n=2 with p(1)=1, consistent with a(2)=14 in EXAMPLE. Odd positive n cannot satisfy n=2*k.",
+      "clause": "odd-partition-residue",
+      "conclusion": "If that antecedent holds then z ≡ 2 [ZMOD 4], precisely the 2-mod-4 branch of the source for the corresponding positive coefficient.",
+      "definitions": "Fintype.card (Nat.Partition k) counts ordinary integer partitions of k, and Odd is its ordinary natural-number parity. Int.ModEq is congruence on the same integer coefficient witness.",
+      "dependencies": "The Lean predicate uses Mathlib finite cardinality, Nat.Partition, Odd, and integer modular equality. Its text exactly matches upstream claim line 43 under the common surrounding binders.",
+      "hypotheses": "In addition to the common solution and positive-index hypotheses, the antecedent is exactly existence of a positive k with n=2*k and odd partition count.",
+      "nonvacuity": "Existence of a series is a target conjunct. The example illustrates the special branch at index 2, and the upstream result lines 560–564 covers all k satisfying the antecedent.",
+      "quantifiers": "Under the universal positive n quantifier, an existential k : ℕ with 0<k, n=2*k, and odd partition cardinality triggers this residue implication.",
+      "scope_and_credit": "This is the first half of Hanna’s single COMMENTS conjecture at OEIS source line 200. The 2022 entry is credited to Hanna and the complete formal result to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both odd positive n and even n=2*k with even p(k) are covered. The example a(1)=4 and a(4)=444 illustrates these cases, and n=0 stays excluded.",
+      "clause": "complementary-residue",
+      "conclusion": "The corresponding coefficient is congruent to zero modulo four whenever no such k exists. Together the two implications express the displayed cases exhaustively.",
+      "definitions": "The negation encloses the entire existential over k including positivity, equality n=2*k, and odd partition count. The congruence uses the same integer z and modulus four.",
+      "dependencies": "Mathlib supplies negation, partition cardinality and integer modular equality. The complete implication is textually the upstream claim line 44 with the common quantified context.",
+      "hypotheses": "The common hypotheses are unchanged. The extra antecedent is the exact logical complement of the special-index condition, with no unmentioned parity assumption on n.",
+      "nonvacuity": "The independently required existence of a solution prevents vacuity over A. Upstream result lines 565–576 handles the complement for both divisible and nondivisible indices.",
+      "quantifiers": "For every same positive n and integer witness z, the second implication holds when the existential used in the first implication is false.",
+      "scope_and_credit": "The word otherwise in COMMENTS line 200 connects this branch to the first one as one conjecture. Neither the source nor the target asks for an independent modulus-eight or other-scalar result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8681593df8887f8a31a99c06855372c24d8dabe54e5cfc55c64c7b9b9a63e039",
+  "repository": "lean4human/L4H-20261210-111649-E0C1-HannaA356508ProductPartitionModFour",
+  "reviewer_operation": "site-review-ArehNAuSoa-QudKkh1sM2A2ARxSZ8jTMn-S9ArwOIZw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently read the archived OEIS A356508 entry and the fixed Problems archive. NAME and EXAMPLE agree on the plus-sign product, COMMENTS contains exactly one conjecture on all positive coefficients in two exhaustive cases, and AUTHOR gives Hanna and the entry date. The isolated minus signs in FORMULA (2) are inconsistent with the stated example and do not define the source conjecture. The frozen manuscript explicitly resolves the coefficientwise interpretation, existence and integrality inherent in the archived formal claim, while the two residue clauses encode the complete COMMENTS rule. Other listed formulas, asymptotic estimates and cross-references and the archive’s broad extension directions lack separate fully specified open questions for this entry. The submitted bilingual statements match the decoded actual publication content and the frozen target. Every obligation is anchored to the frozen README and Target, with no source clause omitted.",
+  "source_digest": "17a22930d34700a552d293285da7de18abb59204c6f3542ae708c41b4a1eb560",
+  "target_id": "proposition"
+}
