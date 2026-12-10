@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111649-E0C1-HannaA356508ProductPartitionModFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $A(x)\\in\\mathbb{Q}[[x]]$ with $A(0)\\ne 0$, consider the identity\n$$\n2=\\prod_{j\\ge 1}\\left(1+x^j A(x)\\right)\\left(1+\\frac{x^{j-1}}{A(x)}\\right).\n$$\nInterpret the product coefficientwise. At degree $m\\ge 0$, take the coefficient of the finite product over $1\\le j\\le m+1$. For $j\\ge m+2$, both factors are congruent to $1$ modulo $x^{m+1}$.\n\nLet $p(k)$ be the number of ordinary partitions of the positive integer $k$. Show that the identity has a solution and that, for every solution $A$ and every integer $n>0$, the coefficient $a(n)=[x^n]A(x)$ is an integer satisfying\n$$\na(n)\\equiv\n\\begin{cases}\n2\\pmod{4} & \\text{if }n=2k\\text{ for some }k>0\\text{ with }p(k)\\text{ odd},\\\\\n0\\pmod{4} & \\text{otherwise}.\n\\end{cases}\n$$",
+          "title": "Hanna’s OEIS A356508 product-series congruence modulo four",
+          "value": "The conjecture reduces all positive-degree residues of this implicitly defined product series modulo four to the parity of ordinary partition numbers."
+        },
+        "zh": {
+          "statement": "对常数项 $A(0)\\ne 0$ 的有理系数形式幂级数 $A(x)\\in\\mathbb{Q}[[x]]$，考虑恒等式\n$$\n2=\\prod_{j\\ge 1}\\left(1+x^j A(x)\\right)\\left(1+\\frac{x^{j-1}}{A(x)}\\right).\n$$\n乘积按系数解释。在任意次数 $m\\ge 0$，取 $1\\le j\\le m+1$ 的有限乘积的 $x^m$ 系数。对 $j\\ge m+2$，两个因子都模 $x^{m+1}$ 同余于 $1$。\n\n记 $p(k)$ 为正整数 $k$ 的普通分拆数。证明该恒等式有解，且对每个解 $A$ 和每个正整数 $n$，系数 $a(n)=[x^n]A(x)$ 是整数，并满足\n$$\na(n)\\equiv\n\\begin{cases}\n2\\pmod{4} & \\text{若存在 }k>0\\text{ 使 }n=2k\\text{ 且 }p(k)\\text{ 为奇数},\\\\\n0\\pmod{4} & \\text{其余情形}.\n\\end{cases}\n$$",
+          "title": "Hanna 的 OEIS A356508 乘积生成函数模 4 同余猜想",
+          "value": "该猜想把由乘积恒等式隐式定义的级数的所有正次数系数模 4 的余数，归结为普通分拆数的奇偶性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A356508, COMMENTS, sole conjecture beginning “Conjecture: a(n) == 2 (mod 4) at n = 2*k”. Compare NAME and the plus-sign product in EXAMPLE for the definition of A(x).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the residue rule in OEIS A356508. TrureTuring proves existence and the full positive-degree congruence for every solution in D5.S1.Recurrence.Invariants.HannaProductPartitionModFour.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "b31d63acbd57ed50db8d4495c494a56b59bccf51",
+        "sha256": "17a22930d34700a552d293285da7de18abb59204c6f3542ae708c41b4a1eb560"
+      },
+      "state": "preparing",
+      "target_digest": "0fe9772775318fb8d6826a4c4c93b47bd75ae2f89d0c497b91334f0d4416abd1"
+    }
+  }
 }
