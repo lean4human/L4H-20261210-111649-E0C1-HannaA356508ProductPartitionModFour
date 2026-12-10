@@ -24,6 +24,30 @@
           "value": "该猜想把由乘积恒等式隐式定义的级数的所有正次数系数模 4 的余数，归结为普通分拆数的奇偶性。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree-zero defining equation fixes A(0)=1. The congruence starts at n=1, and k=0 is excluded. The complement includes odd n and even n with even partition count. The product cutoff includes j=m+1.",
+        "correspondence": {
+          "conclusion": "Target lines 13–16 require existence and every positive coefficient to be integral. With the identical integer witness, the special positive even indices with odd half-index partition number yield residue two, and all remaining positive indices yield residue zero.",
+          "correspondence": "Every frozen source clause is an exact README substring, and its Lean fragment is an exact Target substring. Both actual publication languages agree in mathematics and with the supplied same-version KaTeX records. The upstream IsGF and claim bodies match exactly after renaming their declarations.",
+          "definitions": "Target lines 6–9 encode the rational series identity coefficientwise in degrees m≥0, with inclusive finite window [1,m+1]. Lines 14–16 express ordinary coefficient extraction, the integer coefficient witness, and ordinary partition cardinality.",
+          "hypotheses": "The only solution predicate is the product identity with nonzero constant coefficient. The congruences apply to every positive integer degree and do not assume integrality of A in advance.",
+          "reviewer": "site-review-ArehNAuSoa-QudKkh1sM2A2ARxSZ8jTMn-S9ArwOIZw",
+          "scope": "The sole original conjecture is the complete two-case modulo-four rule. The extra existence and integrality clauses formalize the implicit integer generating sequence as registered by the archive. No claim of uniqueness or other modulus is required by the frozen statement.",
+          "source_statement": "OEIS source.html lines 131 and 267 give the same plus-sign identity, line 200 gives the sole conjecture, and line 382 credits Paul D. Hanna and dates the entry. Frozen README lines 5–18 and 26 express that identity, existence, integrality, and the complete congruence."
+        },
+        "dependencies": "The target uses Mathlib alone. The fixed solution imports Target and the upstream HannaProductPartitionModFour module; its result proves the identical claim. The server and topic repository CI are responsible for compilation and verification.",
+        "domains": "A is a rational formal series, m and n and k are natural indices, n and k are positive where the rule requires them, and z is an integer witness compared to rational coefficients by coercion.",
+        "evidence": {
+          "audit_sha256": "455469ae55348c5980302582e93af65a411348a4c4f621558fd7e5dae217a68b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8681593df8887f8a31a99c06855372c24d8dabe54e5cfc55c64c7b9b9a63e039"
+        },
+        "nonvacuity": "Existence is explicit in the target; the fixed upstream theorem constructs the witness through source_exists and then proves all positive coefficient conclusions. The source data are illustrations.",
+        "preparer": "site-publication-b31d63acbd57ed50db8d4495c494a56b59bccf51",
+        "reviewer": "site-review-ArehNAuSoa-QudKkh1sM2A2ARxSZ8jTMn-S9ArwOIZw",
+        "source_sha256": "17a22930d34700a552d293285da7de18abb59204c6f3542ae708c41b4a1eb560",
+        "target_digest": "0fe9772775318fb8d6826a4c4c93b47bd75ae2f89d0c497b91334f0d4416abd1"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "b31d63acbd57ed50db8d4495c494a56b59bccf51",
         "sha256": "17a22930d34700a552d293285da7de18abb59204c6f3542ae708c41b4a1eb560"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0fe9772775318fb8d6826a4c4c93b47bd75ae2f89d0c497b91334f0d4416abd1"
     }
   }
